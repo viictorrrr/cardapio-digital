@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cantina da Nona</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    #busca {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #1a1a1a;
+    color: #fff;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  h1 { text-align: center; font-size: 2.2rem; }
+  body > p { text-align: center; color: #bbb; margin-bottom: 30px; }
+
+  .prato {
+    background: #262626;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  }
+  .prato h3 { margin-bottom: 6px; }
+  .prato p { color: #aaa; font-size: .9rem; margin-bottom: 10px; }
+
+  .preco {
+    display: inline-block;
+    background: #e63946;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<script>
+  const busca = document.getElementById('busca');
+  const pratos = document.querySelectorAll('.prato');
+
+  busca.addEventListener('input', function () {
+    const termo = busca.value.toLowerCase();
+    pratos.forEach(function (prato) {
+      const nome = prato.querySelector('h3').textContent.toLowerCase();
+      prato.style.display = nome.includes(termo) ? 'block' : 'none';
+    });
+  });
+</script>
+<body>
+<input type="text" id="busca" placeholder="🔍 Buscar prato...">
+  <h1>Cantina da Nona</h1>
+  <p>Comida italiana feita em casa 🍝</p>
+  
+  <div class="prato">
+  <h3>Lasanha da Nona</h3>
+  <p>Massa fresca, molho bolonhesa e muito queijo.</p>
+  <span class="preco">R$ 39,90</span>
+</div>
+</div>
+</body>
+</html>
